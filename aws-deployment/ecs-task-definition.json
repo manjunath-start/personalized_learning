@@ -1,0 +1,102 @@
+{
+  "family": "autonomous-learning",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "arn:aws:iam::YOUR_ACCOUNT_ID:role/ecsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::YOUR_ACCOUNT_ID:role/ecsTaskRole",
+  "containerDefinitions": [
+    {
+      "name": "autonomous-learning-app",
+      "image": "YOUR_ACCOUNT_ID.dkr.ecr.YOUR_REGION.amazonaws.com/autonomous-learning:latest",
+      "portMappings": [
+        {
+          "containerPort": 3000,
+          "protocol": "tcp"
+        }
+      ],
+      "essential": true,
+      "environment": [
+        {
+          "name": "NODE_ENV",
+          "value": "production"
+        },
+        {
+          "name": "PORT",
+          "value": "3000"
+        }
+      ],
+      "secrets": [
+        {
+          "name": "NEXT_PUBLIC_CONVEX_URL",
+          "valueFrom": "arn:aws:secretsmanager:YOUR_REGION:YOUR_ACCOUNT_ID:secret:autonomous-learning/convex-url"
+        },
+        {
+          "name": "NEXT_PUBLIC_KINDE_DOMAIN",
+          "valueFrom": "arn:aws:secretsmanager:YOUR_REGION:YOUR_ACCOUNT_ID:secret:autonomous-learning/kinde-domain"
+        },
+        {
+          "name": "NEXT_PUBLIC_KINDE_CLIENT_ID",
+          "valueFrom": "arn:aws:secretsmanager:YOUR_REGION:YOUR_ACCOUNT_ID:secret:autonomous-learning/kinde-client-id"
+        },
+        {
+          "name": "NEXT_PUBLIC_KINDE_REDIRECT_URI",
+          "valueFrom": "arn:aws:secretsmanager:YOUR_REGION:YOUR_ACCOUNT_ID:secret:autonomous-learning/kinde-redirect-uri"
+        },
+        {
+          "name": "NEXT_PUBLIC_KINDE_LOGOUT_URI",
+          "valueFrom": "arn:aws:secretsmanager:YOUR_REGION:YOUR_ACCOUNT_ID:secret:autonomous-learning/kinde-logout-uri"
+        },
+        {
+          "name": "NEXT_PUBLIC_KINDE_CONNECTION_EMAIL_CODE",
+          "valueFrom": "arn:aws:secretsmanager:YOUR_REGION:YOUR_ACCOUNT_ID:secret:autonomous-learning/kinde-email-connection"
+        },
+        {
+          "name": "NEXT_PUBLIC_KINDE_CONNECTION_GOOGLE",
+          "valueFrom": "arn:aws:secretsmanager:YOUR_REGION:YOUR_ACCOUNT_ID:secret:autonomous-learning/kinde-google-connection"
+        },
+        {
+          "name": "NEXT_PUBLIC_VAPI_WEB_TOKEN",
+          "valueFrom": "arn:aws:secretsmanager:YOUR_REGION:YOUR_ACCOUNT_ID:secret:autonomous-learning/vapi-web-token"
+        },
+        {
+          "name": "KINDE_CLIENT_ID",
+          "valueFrom": "arn:aws:secretsmanager:YOUR_REGION:YOUR_ACCOUNT_ID:secret:autonomous-learning/kinde-client-id"
+        },
+        {
+          "name": "KINDE_CLIENT_SECRET",
+          "valueFrom": "arn:aws:secretsmanager:YOUR_REGION:YOUR_ACCOUNT_ID:secret:autonomous-learning/kinde-client-secret"
+        },
+        {
+          "name": "KINDE_ISSUER_URL",
+          "valueFrom": "arn:aws:secretsmanager:YOUR_REGION:YOUR_ACCOUNT_ID:secret:autonomous-learning/kinde-issuer-url"
+        },
+        {
+          "name": "KINDE_SITE_URL",
+          "valueFrom": "arn:aws:secretsmanager:YOUR_REGION:YOUR_ACCOUNT_ID:secret:autonomous-learning/kinde-site-url"
+        },
+        {
+          "name": "KINDE_POST_LOGOUT_REDIRECT_URL",
+          "valueFrom": "arn:aws:secretsmanager:YOUR_REGION:YOUR_ACCOUNT_ID:secret:autonomous-learning/kinde-post-logout-redirect"
+        },
+        {
+          "name": "KINDE_POST_LOGIN_REDIRECT_URL",
+          "valueFrom": "arn:aws:secretsmanager:YOUR_REGION:YOUR_ACCOUNT_ID:secret:autonomous-learning/kinde-post-login-redirect"
+        },
+        {
+          "name": "VAPI_SECRET_KEY",
+          "valueFrom": "arn:aws:secretsmanager:YOUR_REGION:YOUR_ACCOUNT_ID:secret:autonomous-learning/vapi-secret-key"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/autonomous-learning",
+          "awslogs-region": "YOUR_REGION",
+          "awslogs-stream-prefix": "ecs"
+        }
+      }
+    }
+  ]
+}
